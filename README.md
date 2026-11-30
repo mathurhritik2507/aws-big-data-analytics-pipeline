@@ -69,7 +69,9 @@ The 2008 analysis shows that delay totals were concentrated around major U.S. hu
 10. Evaluated the model using accuracy, precision, and confusion matrix.
 11. Extracted the assigned 10 Group 5 target rows and generated final predictions.
 
-### Phase 2 Model Results
+### Historical Phase 2 Model Results
+
+**Evaluation caveat:** The original template drops the target but does not explicitly exclude post-flight delay measurements, and encodes features before splitting. The historical accuracy below may therefore be optimistic and must not be treated as validated pre-departure performance. A separate [temporal evaluation script](scripts/evaluate_predeparture.py) restricts inputs to scheduled features, fits preprocessing on training data only, and compares against a dummy baseline. Run `python scripts/evaluate_predeparture.py data/sample1.csv data/sample2.csv` with actual samples spanning multiple years. Corrected metrics have not yet been measured.
 
 | Metric | Value |
 |---|---:|
@@ -110,7 +112,7 @@ aws-big-data-analytics-pipeline/
 
 ## Resume Summary
 
-Designed and executed an AWS EMR and Hive-based big data analytics pipeline for 2008 U.S. flight delay data, identifying top delay contributors across airports, carriers, and delay types. Extended the workflow into a Logistic Regression prediction pipeline by generating a 50,000-row Hive sample, cleaning combined team datasets in Python, and achieving 99.48% model accuracy.
+Designed and executed an AWS EMR and Hive-based big data analytics pipeline for 2008 U.S. flight delay data, identifying top delay contributors across airports, carriers, and delay types. Extended the workflow into a Logistic Regression prediction pipeline by generating a 50,000-row Hive sample, cleaning combined team datasets in Python, and documenting historical classification results subject to leakage review.
 <!-- PORTFOLIO-REVIEW-NAV -->
 
 ---
