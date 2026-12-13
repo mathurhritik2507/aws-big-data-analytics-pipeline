@@ -111,3 +111,13 @@ aws-big-data-analytics-pipeline/
 ## Resume Summary
 
 Designed and executed an AWS EMR and Hive-based big data analytics pipeline for 2008 U.S. flight delay data, identifying top delay contributors across airports, carriers, and delay types. Extended the workflow into a Logistic Regression prediction pipeline by generating a 50,000-row Hive sample, cleaning combined team datasets in Python, and achieving 99.48% model accuracy.
+
+## Offline validation and duplicate-load risk
+
+Run the standard-library regression suite from the repository root without AWS credentials or cloud resources:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The synthetic Phase 1 duplicate-load regression (`tests/test_phase1_duplicate_load_risk.py`) characterizes the current offline SQL analogue: replaying the same batch doubles the delay total from 26 to 52 minutes, while replaying excluded cancelled/diverted rows leaves totals unchanged. This is a risk characterization, not an idempotent ingestion implementation. Passing offline tests does not validate the historical EMR/Hive execution or reproduce the full historical dataset.
